@@ -6,6 +6,8 @@ Projeto da avaliação técnica para Desenvolvedor de Software Pleno. O sistema 
 
 OpenWeather (GET) -> coletor em Python -> PostgreSQL -> API REST (FastAPI) -> consulta via Swagger ou curl
 
+![Swagger da API](docs/swagger.png)
+
 ## Tecnologias
 
 Python 3.12, FastAPI, SQLAlchemy, PostgreSQL 16, Docker e Docker Compose, Requests, python-dotenv.
@@ -21,7 +23,10 @@ app/
   servico.py     # coleta + gravação
   schemas.py     # formato das respostas da API
   main.py        # rotas da API REST
+docs/
+  swagger.png    # print da documentação Swagger
 Dockerfile
+.dockerignore
 docker-compose.yml
 requirements.txt
 .env.example
@@ -69,7 +74,7 @@ A API fica em `http://localhost:8000`. Documentação interativa (Swagger): `htt
 | GET | /clima | lista registros (filtros: cidade, limit, offset) |
 | GET | /clima/{id} | busca um registro pelo id |
 
-Exemplos:
+Exemplos (no PowerShell do Windows, use `curl.exe` no lugar de `curl`):
 
 ```bash
 curl -X POST "http://localhost:8000/clima/coletar?cidade=Curitiba"
@@ -94,4 +99,4 @@ Testes automatizados, migrações com Alembic, coleta agendada e autenticação 
 
 ## Autor
 
-Seu Nome, [LinkedIn ou GitHub](https://github.com/mailson-rodrigues)
+Mailson de Paula Freitas Rodrigues, [GitHub](https://github.com/mailson-rodrigues)
